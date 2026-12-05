@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio | IT &amp; AI Creative Programmer</title>
+<meta name="description" content="Portofolio pribadi: pengembangan web kreatif dan AI-Assisted Development.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Space Grotesk', system-ui, sans-serif; background: #07070d; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* Gradien aksen ungu -> cyan, dipakai di teks dan tombol */
+  .grad-text { background: linear-gradient(90deg, #a78bfa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-bg { background: linear-gradient(90deg, #8b5cf6, #06b6d4); }
+
+  /* Cahaya yang mengikuti kursor (posisi diatur lewat variabel CSS --mx & --my) */
+  #spotlight {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 25%), rgba(139,92,246,.16), rgba(6,182,212,.06) 45%, transparent 70%);
+  }
+  /* Grid halus di latar belakang */
+  #grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+  }
+
+  /* Animasi muncul perlahan saat di-scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Kursor berkedip untuk efek mengetik */
+  .caret { display: inline-block; width: 2px; height: 1.1em; background: #22d3ee; margin-left: 3px; vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .card { background: rgba(15,15,26,.75); border: 1px solid rgba(148,163,184,.14); border-radius: 1rem; transition: border-color .25s, transform .25s; }
+  .card:hover { border-color: rgba(139,92,246,.55); }
+  a:focus-visible, button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; border-radius: .5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .caret { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body class="text-slate-300 antialiased">
+
+<div id="grid"></div>
+<div id="spotlight"></div>
+
+<!-- ===== NAVBAR ===== -->
+<header class="fixed top-0 inset-x-0 z-30 backdrop-blur-md bg-[#07070d]/70 border-b border-white/5">
+  <nav class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
+    <a href="#top" class="mono text-sm text-white font-medium">&lt;<span data-bind="initials">dev</span>/&gt;</a>
+    <ul class="flex items-center gap-4 sm:gap-7 text-sm">
+      <li><a href="#tentang" class="hover:text-white transition-colors">Tentang</a></li>
+      <li><a href="#keahlian" class="hover:text-white transition-colors">Keahlian</a></li>
+      <li><a href="#proyek" class="hover:text-white transition-colors">Proyek</a></li>
+      <li><a href="#kontak" class="hover:text-white transition-colors">Kontak</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top" class="relative z-10">
+
+  <!-- ===== HERO ===== -->
+  <section class="min-h-screen flex items-center px-5 pt-14">
+    <div class="max-w-5xl mx-auto w-full">
+      <p class="mono text-sm text-cyan-300 mb-4 reveal">Halo, saya</p>
+      <h1 class="text-5xl sm:text-7xl font-bold text-white tracking-tight leading-[1.05] reveal" data-bind="name">Nama Lengkap</h1>
+      <!-- Teks yang diketik otomatis -->
+      <p class="mono text-lg sm:text-2xl mt-5 grad-text w-fit reveal" aria-live="off">
+        <span id="typed"></span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p id="tentang" class="max-w-xl text-base sm:text-lg text-slate-400 mt-6 leading-relaxed reveal scroll-mt-24">
+        Pemula yang antusias di bidang pengembangan web kreatif dan eksplorasi AI. Menguasai dasar HTML, CSS, JavaScript, dan PHP, serta menerapkan alur kerja AI-Assisted Development untuk membangun solusi digital interaktif dengan cepat.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-9 reveal">
+        <a href="#proyek" class="grad-bg text-slate-950 font-semibold rounded-xl px-6 py-3 hover:brightness-110 transition">Lihat Proyek Saya</a>
+        <a href="#kontak" class="border border-white/15 text-white rounded-xl px-6 py-3 hover:bg-white/5 transition">Hubungi Saya</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECH STACK ===== -->
+  <section id="keahlian" class="px-5 py-24 scroll-mt-14">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white reveal">Keahlian</h2>
+      <p class="text-slate-400 mt-2 mb-10 reveal">Fondasi yang saya pakai setiap hari, dan cara saya mempercepatnya.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-5 reveal">
+          <div class="mono text-xs text-orange-300 mb-3">&lt;html5&gt;</div>
+          <h3 class="font-semibold text-white">HTML5</h3>
+          <p class="text-sm text-slate-400 mt-1">Struktur halaman yang semantik dan mudah diakses.</p>
+        </div>
+        <div class="card p-5 reveal">
+          <div class="mono text-xs text-sky-300 mb-3">{ css3 }</div>
+          <h3 class="font-semibold text-white">CSS3</h3>
+          <p class="text-sm text-slate-400 mt-1">Layout responsif dengan Flexbox, Grid, dan Tailwind CSS.</p>
+        </div>
+        <div class="card p-5 reveal">
+          <div class="mono text-xs text-yellow-300 mb-3">js()</div>
+          <h3 class="font-semibold text-white">JavaScript</h3>
+          <p class="text-sm text-slate-400 mt-1">Interaksi DOM, localStorage, dan visualisasi data.</p>
+        </div>
+        <div class="card p-5 reveal">
+          <div class="mono text-xs text-violet-300 mb-3">&lt;?php ?&gt;</div>
+          <h3 class="font-semibold text-white">PHP <span class="text-slate-500 font-normal text-sm">(Basic)</span></h3>
+          <p class="text-sm text-slate-400 mt-1">Dasar logika sisi server dan pengolahan form.</p>
+        </div>
+
+        <!-- Kartu lebar untuk AI-Assisted Coding -->
+        <div class="card p-6 sm:col-span-2 lg:col-span-4 reveal border-violet-500/30">
+          <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+            <div class="flex-1">
+              <div class="mono text-xs text-cyan-300 mb-3">&gt; ai.assist()</div>
+              <h3 class="font-semibold text-white text-lg">AI-Assisted Coding</h3>
+              <p class="text-sm text-slate-400 mt-1 max-w-xl">Menggunakan AI sebagai partner pengembangan: dari ide ke prototipe yang berjalan dalam hitungan jam, lalu saya baca, uji, dan rapikan hasilnya sendiri.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 md:max-w-xs">
+              <span class="mono text-xs px-3 py-1.5 rounded-full border border-violet-400/40 text-violet-200">Prompt Engineering</span>
+              <span class="mono text-xs px-3 py-1.5 rounded-full border border-cyan-400/40 text-cyan-200">Rapid Prototyping</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROYEK ===== -->
+  <section id="proyek" class="px-5 py-24 scroll-mt-14">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white reveal">Proyek Pilihan</h2>
+      <p class="text-slate-400 mt-2 mb-10 reveal">Hal-hal yang sudah saya bangun dan sedang saya eksplorasi.</p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+
+        <!-- Proyek utama -->
+        <article class="card p-6 sm:p-8 lg:col-span-3 reveal border-cyan-500/25">
+          <span class="mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">Live</span>
+          <h3 class="text-2xl font-bold text-white mt-4">Smart Finance &amp; Expense Tracker</h3>
+          <p class="text-slate-400 mt-3 leading-relaxed">
+            Aplikasi pencatat keuangan pribadi dengan dashboard saldo, grafik donat pengeluaran per kategori, dan <strong class="text-slate-200 font-medium">AI Financial Insight</strong> yang membaca rasio pengeluaran terhadap pemasukan lalu memberi saran secara dinamis. Data tersimpan otomatis di browser.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span class="mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-300">HTML5</span>
+            <span class="mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Tailwind CSS</span>
+            <span class="mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-300">JavaScript</span>
+            <span class="mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Chart.js</span>
+            <span class="mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-300">LocalStorage</span>
+          </div>
+          <a href="./finance.html" target="_blank" rel="noopener" class="inline-block mt-7 grad-bg text-slate-950 font-semibold rounded-xl px-6 py-3 hover:brightness-110 transition">Coba Live Demo</a>
+        </article>
+
+        <!-- Proyek placeholder -->
+        <article class="card p-6 sm:p-8 lg:col-span-2 reveal">
+          <span class="mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">Live</span>
+          <h3 class="text-xl font-bold text-white mt-4">Interactive AI Prompt Builder</h3>
+          <p class="text-slate-400 mt-3 leading-relaxed text-sm">
+            Eksperimen web untuk menyusun prompt AI secara visual: pilih peran, konteks, dan format keluaran, lalu lihat prompt tersusun langsung dengan indikator kelengkapan dan tombol salin.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span class="mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-300">JavaScript</span>
+            <span class="mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-300">Prompt Engineering</span>
+          </div>
+          <a href="./prompt-builder.html" target="_blank" rel="noopener" class="inline-block mt-7 border border-cyan-400/50 text-cyan-200 font-semibold rounded-xl px-6 py-3 hover:bg-cyan-400/10 transition">Coba Live Demo</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KONTAK ===== -->
+  <section id="kontak" class="px-5 py-24 scroll-mt-14">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl sm:text-5xl font-bold text-white reveal">Mari <span class="grad-text">berkolaborasi</span></h2>
+      <p class="text-slate-400 mt-4 reveal">Terbuka untuk magang, proyek, dan diskusi seputar web kreatif dan AI.</p>
+
+      <div class="mt-8 reveal">
+        <button id="copyBtn" type="button" class="mono inline-flex items-center gap-3 border border-white/15 hover:border-cyan-400/60 rounded-xl px-5 py-3 text-white transition-colors">
+          <span data-bind="email">email@kamu.com</span>
+          <span id="copyLabel" class="text-xs text-cyan-300">Salin</span>
+        </button>
+      </div>
+
+      <div class="flex justify-center gap-6 mt-8 text-sm reveal">
+        <a data-bind="github" href="#" target="_blank" rel="noopener" class="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-cyan-400">GitHub</a>
+        <a data-bind="linkedin" href="#" target="_blank" rel="noopener" class="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-cyan-400">LinkedIn</a>
+        <a data-bind="mailto" href="#" class="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-cyan-400">Kirim email</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative z-10 border-t border-white/5 py-8 text-center text-xs text-slate-600">
+  &copy; <span id="year"></span> <span data-bind="name">Nama Lengkap</span>. Dibuat dengan HTML, Tailwind, dan JavaScript.
+</footer>
+
+<script>
+/* =====================================================
+   1. DATA PRIBADI: EDIT BAGIAN INI SAJA
+   ===================================================== */
+const PROFILE = {
+  name: 'MUHAMMAD RUYAT',
+  email: 'muhammadruyat2223@gmail.com',          // ganti dengan emailmu
+  github: 'https://github.com/muhammadruyat',                      // contoh: 'https://github.com/usernamekamu'
+  linkedin: '#',                    // contoh: 'https://linkedin.com/in/usernamekamu'
+  roles: [                          // teks yang diketik otomatis di Hero
+    'Aspiring IT & AI Creative Programmer',
+    'Creative Web Developer',
+    'AI-Assisted Developer'
+  ]
+};
+
+/* =====================================================
+   2. ISI DATA PRIBADI KE HALAMAN
+   Elemen ber-atribut data-bind="..." otomatis terisi.
+   ===================================================== */
+document.querySelectorAll('[data-bind]').forEach(el => {
+  const key = el.dataset.bind;
+  if (key === 'name') el.textContent = PROFILE.name;
+  if (key === 'email') el.textContent = PROFILE.email;
+  if (key === 'github') el.href = PROFILE.github;
+  if (key === 'linkedin') el.href = PROFILE.linkedin;
+  if (key === 'mailto') el.href = 'mailto:' + PROFILE.email;
+  if (key === 'initials') {
+    // Ambil huruf depan tiap kata nama, maksimal 2 huruf
+    const ini = PROFILE.name.replace(/[\[\]]/g, '').split(' ').filter(w => /^[A-Za-z]/.test(w)).map(w => w[0]).join('').slice(0, 2).toLowerCase();
+    el.textContent = ini || 'dev';
+  }
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Apakah pengunjung meminta animasi dikurangi? (aksesibilitas)
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =====================================================
+   3. EFEK MENGETIK (TYPING ANIMATION)
+   ===================================================== */
+const typedEl = document.getElementById('typed');
+let roleIndex = 0, charIndex = 0, deleting = false;
+
+function typeLoop() {
+  const current = PROFILE.roles[roleIndex];
+  // Tambah atau kurangi satu huruf setiap putaran
+  charIndex += deleting ? -1 : 1;
+  typedEl.textContent = current.slice(0, charIndex);
+
+  let delay = deleting ? 35 : 70;
+  if (!deleting && charIndex === current.length) {
+    deleting = true; delay = 1800;               // jeda setelah selesai mengetik
+  } else if (deleting && charIndex === 0) {
+    deleting = false;
+    roleIndex = (roleIndex + 1) % PROFILE.roles.length; // pindah ke teks berikutnya
+    delay = 400;
+  }
+  setTimeout(typeLoop, delay);
+}
+if (reduceMotion) typedEl.textContent = PROFILE.roles[0]; // tanpa animasi
+else typeLoop();
+
+/* =====================================================
+   4. CAHAYA YANG MENGIKUTI KURSOR
+   Posisi mouse disimpan ke variabel CSS --mx dan --my.
+   ===================================================== */
+const root = document.documentElement;
+let ticking = false;
+window.addEventListener('mousemove', e => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {   // batasi pembaruan agar tetap halus
+    root.style.setProperty('--mx', e.clientX + 'px');
+    root.style.setProperty('--my', e.clientY + 'px');
+    ticking = false;
+  });
+});
+
+/* =====================================================
+   5. FADE-IN SAAT SCROLL
+   IntersectionObserver menambah kelas "visible" saat elemen terlihat.
+   ===================================================== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target); // cukup animasi sekali
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 80 + 'ms'; // muncul bertahap
+  observer.observe(el);
+});
+
+/* =====================================================
+   6. TOMBOL SALIN EMAIL
+   ===================================================== */
+const copyBtn = document.getElementById('copyBtn');
+const copyLabel = document.getElementById('copyLabel');
+
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(PROFILE.email);
+  } catch (err) {
+    // Cadangan untuk browser/halaman yang memblokir Clipboard API
+    const ta = document.createElement('textarea');
+    ta.value = PROFILE.email;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  copyLabel.textContent = 'Tersalin!';
+  setTimeout(() => (copyLabel.textContent = 'Salin'), 2000);
+}
+copyBtn.addEventListener('click', copyEmail);
+</script>
+</body>
+</html>
