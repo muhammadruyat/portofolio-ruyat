@@ -3,54 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interactive AI Prompt Builder</title>
+<title>Interactive AI Prompt Builder | Muhammad Ruyat</title>
+<meta name="description" content="Susun prompt AI dari potongan kecil: peran, tugas, konteks, nada, dan format. Hasilnya langsung tersusun dan bisa disalin.">
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body { font-family: 'Space Grotesk', system-ui, sans-serif; background: #07070d; }
+  body { font-family: 'Space Grotesk', system-ui, sans-serif; background: #09090b; }
   .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-  .grad-text { background: linear-gradient(90deg, #a78bfa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .grad-bg { background: linear-gradient(90deg, #8b5cf6, #06b6d4); }
-  .card { background: rgba(15,15,26,.8); border: 1px solid rgba(148,163,184,.14); border-radius: 1rem; }
-  .field { width: 100%; background: #0b0b14; border: 1px solid rgba(148,163,184,.18); border-radius: .75rem; padding: .65rem .9rem; color: #e2e8f0; font-size: .9rem; }
-  .field::placeholder { color: #475569; }
-  .field:focus, a:focus-visible, button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
-  /* Chip pilihan: aktif = berwarna ungu */
-  .chip { border: 1px solid rgba(148,163,184,.22); border-radius: 999px; padding: .35rem .85rem; font-size: .82rem; color: #cbd5e1; transition: all .15s; }
-  .chip:hover { border-color: rgba(139,92,246,.7); }
-  .chip[aria-pressed="true"] { background: rgba(139,92,246,.22); border-color: #a78bfa; color: #fff; }
+  .panel { background: #111114; border: 1px solid #27272a; border-radius: .75rem; }
+  .field { width: 100%; background: #09090b; border: 1px solid #27272a; border-radius: .5rem; padding: .6rem .8rem; color: #e4e4e7; font-size: .9rem; }
+  .field::placeholder { color: #52525b; }
+  .field:focus { outline: 2px solid #67e8f9; outline-offset: 1px; border-color: #67e8f9; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; border-radius: .4rem; }
+  /* Chip pilihan: yang aktif diberi border cyan dan latar sedikit lebih terang */
+  .chip { border: 1px solid #3f3f46; border-radius: .5rem; padding: .35rem .8rem; font-size: .82rem; color: #d4d4d8; transition: border-color .15s, background .15s; }
+  .chip:hover { border-color: #71717a; }
+  .chip[aria-pressed="true"] { background: #27272a; border-color: #67e8f9; color: #fff; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
-<body class="text-slate-300 antialiased min-h-screen">
+<body class="text-zinc-300 antialiased min-h-screen">
 <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10">
 
-  <header class="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+  <header class="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
     <div>
-      <a href="./index.html" class="mono text-xs text-slate-500 hover:text-cyan-300">Kembali ke portofolio</a>
-      <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-2">Interactive <span class="grad-text">AI Prompt Builder</span></h1>
-      <p class="text-slate-400 text-sm mt-2 max-w-xl">Susun prompt yang jelas dari potongan-potongan kecil: peran, tugas, konteks, dan format. Hasilnya diperbarui langsung.</p>
+      <a href="./index.html" class="mono text-xs text-zinc-500 hover:text-cyan-300">&larr; Kembali ke portofolio</a>
+      <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-2">AI Prompt Builder</h1>
+      <p class="text-zinc-400 text-sm mt-2 max-w-xl">Susun prompt dari bagian-bagian kecil: peran, tugas, konteks, dan format. Hasilnya langsung muncul di sebelah kanan.</p>
     </div>
-    <div class="flex flex-wrap gap-2" id="presets" aria-label="Contoh cepat"></div>
+    <div class="flex flex-wrap items-center gap-2" aria-label="Contoh cepat">
+      <span class="mono text-xs text-zinc-500 mr-1">Contoh:</span>
+      <span id="presets" class="flex flex-wrap gap-2"></span>
+    </div>
   </header>
 
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-    <!-- ===== PANEL FORM ===== -->
-    <section class="card p-5 sm:p-6 space-y-6">
+    <!-- ===== FORM ===== -->
+    <section class="panel p-5 sm:p-6 space-y-6">
       <div>
         <h2 class="text-sm font-semibold text-white mb-2">Peran AI</h2>
         <div id="roleChips" class="flex flex-wrap gap-2 mb-2"></div>
-        <input id="roleCustom" class="field" type="text" placeholder="Atau tulis peran sendiri, mis. Dosen Algoritma" maxlength="60">
+        <input id="roleCustom" class="field" type="text" placeholder="Atau tulis sendiri, mis. Dosen Algoritma" maxlength="60" aria-label="Peran buatan sendiri">
       </div>
 
       <div>
         <label for="task" class="text-sm font-semibold text-white block mb-2">Tugas utama</label>
-        <textarea id="task" class="field" rows="2" placeholder="Apa yang kamu ingin AI kerjakan? Mis. Jelaskan konsep closure di JavaScript"></textarea>
+        <textarea id="task" class="field" rows="2" placeholder="Apa yang kamu mau AI kerjakan? Mis. Jelaskan konsep closure di JavaScript"></textarea>
       </div>
 
       <div>
-        <label for="context" class="text-sm font-semibold text-white block mb-2">Konteks <span class="text-slate-500 font-normal">(opsional)</span></label>
+        <label for="context" class="text-sm font-semibold text-white block mb-2">Konteks <span class="text-zinc-500 font-normal">(opsional)</span></label>
         <textarea id="context" class="field" rows="3" placeholder="Latar belakang, data, atau kondisi yang perlu AI ketahui"></textarea>
       </div>
 
@@ -75,37 +78,36 @@
       </div>
     </section>
 
-    <!-- ===== PANEL HASIL ===== -->
-    <section class="lg:sticky lg:top-6 self-start space-y-4">
-      <div class="card p-5 sm:p-6">
+    <!-- ===== HASIL ===== -->
+    <section class="lg:sticky lg:top-6 self-start">
+      <div class="panel p-5 sm:p-6">
         <div class="flex items-center justify-between mb-3 gap-3">
           <h2 class="text-sm font-semibold text-white">Prompt kamu</h2>
-          <span id="stats" class="mono text-xs text-slate-500">0 kata</span>
+          <span id="stats" class="mono text-xs text-zinc-500">0 kata</span>
         </div>
 
-        <!-- Indikator kelengkapan -->
         <div class="mb-4">
           <div class="flex justify-between text-xs mb-1.5">
-            <span class="text-slate-400">Kelengkapan</span>
-            <span id="scoreLabel" class="text-cyan-300">0 dari 6</span>
+            <span class="text-zinc-400">Kelengkapan</span>
+            <span id="scoreLabel" class="mono text-cyan-300">0 dari 6</span>
           </div>
-          <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
-            <div id="scoreBar" class="h-full grad-bg transition-all duration-300" style="width:0%"></div>
+          <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+            <div id="scoreBar" class="h-full bg-cyan-300 transition-all duration-300" style="width:0%"></div>
           </div>
-          <p id="scoreHint" class="text-xs text-slate-500 mt-2"></p>
+          <p id="scoreHint" class="text-xs text-zinc-500 mt-2"></p>
         </div>
 
-        <pre id="output" class="mono text-[13px] leading-relaxed text-slate-200 bg-[#0b0b14] border border-white/10 rounded-xl p-4 whitespace-pre-wrap break-words min-h-[14rem] max-h-[26rem] overflow-y-auto"></pre>
+        <pre id="output" class="mono text-[13px] leading-relaxed text-zinc-200 bg-zinc-950 border border-zinc-800 rounded-lg p-4 whitespace-pre-wrap break-words min-h-[14rem] max-h-[26rem] overflow-y-auto"></pre>
 
         <div class="flex flex-wrap gap-3 mt-4">
-          <button id="copyBtn" type="button" class="grad-bg text-slate-950 font-semibold rounded-xl px-5 py-2.5 hover:brightness-110 transition">Salin prompt</button>
-          <button id="resetBtn" type="button" class="border border-white/15 text-slate-200 rounded-xl px-5 py-2.5 hover:bg-white/5 transition">Kosongkan</button>
+          <button id="copyBtn" type="button" class="bg-cyan-300 hover:bg-cyan-200 text-zinc-950 font-semibold rounded-lg px-5 py-2.5 transition-colors">Salin prompt</button>
+          <button id="resetBtn" type="button" class="border border-zinc-700 text-zinc-200 rounded-lg px-5 py-2.5 hover:bg-zinc-800 transition-colors">Kosongkan</button>
         </div>
       </div>
     </section>
   </div>
 
-  <footer class="text-center text-slate-600 text-xs mt-10">Semua proses berjalan di browser kamu. Tidak ada data yang dikirim ke mana pun.</footer>
+  <footer class="text-center text-zinc-600 text-xs mt-10">Semua proses berjalan di browser. Tidak ada data yang dikirim ke mana pun.</footer>
 </div>
 
 <script>
@@ -242,8 +244,8 @@ function sync() {
   // Teks prompt dan statistik
   const text = buildPrompt();
   const out = $('output');
-  if (text) { out.textContent = text; out.classList.remove('text-slate-600'); }
-  else { out.textContent = 'Isi formulir di sebelah kiri. Prompt-mu akan tersusun di sini.'; out.classList.add('text-slate-600'); }
+  if (text) { out.textContent = text; out.classList.remove('text-zinc-600'); }
+  else { out.textContent = 'Isi formulir di sebelah kiri. Promptmu akan tersusun di sini.'; out.classList.add('text-zinc-600'); }
   const words = text ? text.split(/\s+/).length : 0;
   $('stats').textContent = `${words} kata, ${text.length} karakter`;
 
@@ -280,7 +282,7 @@ $('copyBtn').addEventListener('click', async () => {
 
 $('resetBtn').addEventListener('click', () => { state = structuredClone(EMPTY); sync(); });
 
-// Mulai dengan contoh pertama agar halaman langsung terlihat hidup
+// Mulai dengan contoh pertama agar halaman langsung terisi
 state = { ...structuredClone(EMPTY), ...structuredClone(PRESETS['Belajar coding']) };
 sync();
 </script>
