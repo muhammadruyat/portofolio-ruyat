@@ -42,6 +42,7 @@ Aplikasi absensi karyawan berbasis web untuk operasional bisnis nyata: validasi 
 ├── index.html            # halaman utama portofolio
 ├── finance.html          # demo Smart Finance Tracker
 ├── prompt-builder.html   # demo AI Prompt Builder
+├── .htaccess             # URL tanpa ekstensi .html (server Apache)
 ├── assets/
 │   ├── preview-finance.png
 │   ├── preview-prompt.png
